@@ -27,7 +27,7 @@ const navKeys = ['syrup','recipes','farm','naramata','visit','nutrition'] as con
          aria-label={t('nav.langAria')} rel="alternate">{t('nav.langLabel')}</a>
       {AMAZON_URL
         ? <a class="btn btn-primary btn-sm" href={AMAZON_URL} target="_blank" rel="noopener">{t('btn.buy')}</a>
-        : <span class="soon">{t('btn.soon')}</span>}
+        : <a class="btn btn-primary btn-sm" href={localizePath('/preorder', lang)}>{t('btn.preorder')}</a>}
     </nav>
   </div>
 </header>

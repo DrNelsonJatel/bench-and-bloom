@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PreorderForm from '../components/PreorderForm.astro';
+import { SITE, AMAZON_URL, PREORDER } from '../consts';
+import { langFromUrl } from '../i18n/config';
+import { useTranslations } from '../i18n/utils';
+const lang = langFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Base title={t('pre.metaTitle')} description={t('pre.metaDesc')} heroImage="/images/field-rows-evening.jpg">
+  <section class="hero hero--photo" style="--hero-img:url('/images/field-rows-evening.jpg')">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">{t('pre.eyebrow')}</p>
+      <h1>{t('pre.title')}</h1>
+      <p class="hero__lede">{t('pre.lede')}</p>
+    </div>
+  </section>
+
+  <section class="section wrap capture">
+    <p class="eyebrow">{SITE.descriptor}</p>
+    {AMAZON_URL
+      ? <p><a class="btn btn-primary" href={AMAZON_URL} target="_blank" rel="noopener">{t('btn.buy')}</a></p>
+      : PREORDER.enabled
+        ? <PreorderForm />
+        : <span class="capture__note">{t('btn.availability')}</span>}
+    <ul class="preorder-how">
+      <li>{t('pre.how1')}</li>
+      <li>{t('pre.how2')}</li>
+      <li>{t('pre.how3')}</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .preorder-how { max-width: 32rem; margin: 2.25rem auto 0; padding-left: 1.2rem; text-align: left; color: var(--ink-soft); }
+  .preorder-how li { margin-bottom: 0.5rem; }
+</style>

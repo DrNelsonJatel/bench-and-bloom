@@ -42,7 +42,7 @@ const recipes = [
       <div class="cta-row">
         {AMAZON_URL
           ? <a class="btn btn-primary" href={AMAZON_URL} target="_blank" rel="noopener">Buy now</a>
-          : <a class="btn btn-primary" href="#launch">Be first to pour it</a>}
+          : <a class="btn btn-primary" href={localizePath('/preorder', lang)}>{t('btn.preorder')}</a>}
         <a class="btn btn-secondary" href="/recipes">See the recipes</a>
       </div>
     </div>
@@ -80,12 +80,11 @@ const recipes = [
         <div class="cta-row">
           {AMAZON_URL
             ? <a class="btn btn-primary" href={AMAZON_URL} target="_blank" rel="noopener">Buy now</a>
-            : <span class="btn" aria-disabled="true">First batch coming soon</span>}
+            : <a class="btn btn-primary" href={localizePath('/preorder', lang)}>{t('btn.preorder')}</a>}
           <a class="btn btn-secondary" href="/syrup">More about the syrup</a>
         </div>
       </div>
       <img class="media" loading="lazy" decoding="async" src="/images/lavender-closeup.jpg" width="1400" height="1050"
-        loading="lazy" decoding="async"
         alt="Grosso lavender in bloom at golden hour on the Naramata Bench" />
     </div>
   </section>
@@ -131,7 +130,6 @@ const recipes = [
   <section id="story" class="section section--surface">
     <div class="wrap split">
       <img class="media" loading="lazy" decoding="async" src="/images/lavender-field-rows.jpg" width="1400" height="1050"
-        loading="lazy" decoding="async"
         alt="Rows of lavender on the half-acre farm, with orchard and bench hills behind" />
       <div>
         <p class="eyebrow">Our farm</p>
@@ -143,7 +141,8 @@ const recipes = [
           batches we can stand behind.
         </p>
         <p>
-          A roadside stand is in the works. For now, the syrup ships to your door.
+          A roadside stand is in the works. When the first batch is ready, the syrup ships
+          across Canada through Amazon.ca.
         </p>
         <div class="cta-row"><a class="btn btn-secondary" href="/farm">Read our story</a></div>
       </div>
@@ -157,6 +156,7 @@ const recipes = [
     <p>{EMAIL_CAPTURE.prompt}</p>
     {EMAIL_CAPTURE.enabled
       ? <SignupForm />
-      : <span class="capture__note">Sign-up opens soon. Check back this season.</span>}
+      : <span class="capture__note">Sign-up opens soon.</span>}
+    <p class="capture__alt">Want to reserve bottles? <a href={localizePath('/preorder', lang)}>Pre-order here</a>, no payment needed.</p>
   </section>
 </Base>

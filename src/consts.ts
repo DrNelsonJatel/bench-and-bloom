@@ -28,7 +28,7 @@ export const AMAZON_URL = '';
 
 // Boutique availability line shown wherever the store link isn't live yet.
 // When AMAZON_URL is set, the same "Buy now" button links to the store.
-export const AVAILABILITY = 'First batch coming soon';
+export const AVAILABILITY = 'First batch summer 2027';
 
 // Buy BC logo licence (B.C. Ministry of Agriculture). FREE, but the logo is
 // LICENSED: it may not appear anywhere until the licence is granted, exactly like
@@ -72,6 +72,16 @@ export const EMAIL_CAPTURE = {
   enabled: true,
   heading: 'Be first to pour it.',
   prompt:
-    'We are launching a small first batch this season. Leave your ' +
+    'Our first small batch is bottled in July 2027. Leave your ' +
     'email for the launch date and a free lavender cocktail recipe card.',
+} as const;
+
+// Pre-order list (/preorder). No payment is taken: a reservation is an email plus
+// how many bottles the person would like. Rows go into the same insert-only
+// Supabase `subscribers` table as the launch list, tagged in `source` as
+// "/preorder?qty=N" so no schema change is needed. Everyone on the list is
+// emailed once the Amazon.ca listing is live.
+export const PREORDER = {
+  enabled: true,
+  quantities: ['1', '2', '3', '6', '12'],
 } as const;

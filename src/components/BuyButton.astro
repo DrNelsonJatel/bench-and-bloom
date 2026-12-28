@@ -1,16 +1,21 @@
 ---
-// One place for the store CTA. While AMAZON_URL is empty it renders a
-// non-clickable availability line, so no page ever ships a dead link.
-import { AMAZON_URL, AVAILABILITY } from '../consts';
+// One place for the store CTA. While AMAZON_URL is empty it links to the
+// pre-order list instead, so no page ever ships a dead link.
+import { AMAZON_URL, PREORDER, AVAILABILITY } from '../consts';
+import { langFromUrl, localizePath } from '../i18n/config';
+import { useTranslations } from '../i18n/utils';
 
 interface Props {
   label?: string;
   soon?: string;
   block?: boolean;
 }
-const { label = 'Buy now', soon = AVAILABILITY, block = false } = Astro.props;
-const cls = block ? 'btn btn-primary' : 'btn btn-primary';
+const lang = langFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { label = t('btn.buy'), soon = AVAILABILITY } = Astro.props;
 ---
 {AMAZON_URL
-  ? <a class={cls} href={AMAZON_URL} target="_blank" rel="noopener">{label}</a>
-  : <span class="btn" aria-disabled="true">{soon}</span>}
+  ? <a class="btn btn-primary" href={AMAZON_URL} target="_blank" rel="noopener">{label}</a>
+  : PREORDER.enabled
+    ? <a class="btn btn-primary" href={localizePath('/preorder', lang)}>{t('btn.preorder')}</a>
+    : <span class="btn" aria-disabled="true">{soon}</span>}

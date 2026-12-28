@@ -1,0 +1,56 @@
+---
+// Pre-order reservation: email + bottle count, no payment. Posts through the same
+// insert-only Supabase path as the launch list (src/scripts/subscribe.ts), with
+// the count recorded in `source` as "/preorder?qty=N".
+import { PREORDER } from '../consts';
+import { langFromUrl } from '../i18n/config';
+import { useTranslations } from '../i18n/utils';
+const lang = langFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+<form class="preorder" data-signup data-ok={t('pre.ok')} data-dup={t('pre.dup')} novalidate>
+  <div class="preorder__field">
+    <label for="preorder-email">{t('pre.email')}</label>
+    <input id="preorder-email" name="email" type="email" inputmode="email"
+      autocomplete="email" placeholder="you@example.com" required />
+  </div>
+  <div class="preorder__field preorder__field--qty">
+    <label for="preorder-qty">{t('pre.qty')}</label>
+    <select id="preorder-qty" name="quantity" required>
+      {PREORDER.quantities.map((q, i) => <option value={q} selected={i === 0}>{q}</option>)}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">{t('pre.submit')}</button>
+  <!-- Honeypot: hidden from people, tempting to bots. -->
+  <input class="preorder__gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <p class="preorder__status" data-status role="status" aria-live="polite"></p>
+  <p class="preorder__fine">{t('pre.consent')}</p>
+</form>
+
+<script>
+  import { initSignupForms } from '../scripts/subscribe';
+  initSignupForms();
+</script>
+
+<style>
+  .preorder {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.9rem 0.75rem; align-items: end;
+    max-width: 32rem; margin: 1.75rem auto 0; text-align: left;
+  }
+  .preorder__field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  .preorder__field label { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+  .preorder input[type='email'], .preorder select {
+    padding: 0.8rem 1rem; font: inherit; color: var(--ink); min-width: 0;
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    height: 3.25rem; box-sizing: border-box;
+  }
+  .preorder select { min-width: 6.5rem; }
+  .preorder input:focus-visible, .preorder select:focus-visible { border-color: var(--lavender-deep); outline-offset: 1px; }
+  .preorder .btn { grid-column: 1 / -1; justify-self: center; min-width: 12rem; }
+  .preorder__gotcha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .preorder__status { grid-column: 1 / -1; min-height: 1.2em; margin: 0; text-align: center; font-size: 0.95rem; }
+  .preorder [data-kind='error'] { color: #9a2f2f; }
+  .preorder :global([data-kind='ok']) { color: var(--lavender-deep); font-weight: 500; text-align: center; grid-column: 1 / -1; }
+  .preorder__fine { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 0.82rem; color: var(--ink-soft); }
+  @media (max-width: 30rem) { .preorder { grid-template-columns: 1fr; } }
+</style>
